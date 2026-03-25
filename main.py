@@ -16,9 +16,10 @@ def main():
     loop = 5
     while loop > 0:     #game loop refreshing frames and searching user inputs infinantly
         log_state()
-        for event in pygame.event.get():
-            pass
+        #for event in pygame.event.get():
+        #    pass
         screen.fill('black')  #setting game screen to black
+        player.update(dt)
         player.draw(screen)
         pygame.display.flip()
 
