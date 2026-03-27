@@ -1,10 +1,12 @@
 import pygame
+import sys
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT   
 from logger import log_state   
 from player import Player
 from circleshape import CircleShape
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
+from logger import log_event 
 
 
 def main():
@@ -34,14 +36,21 @@ def main():
         for obj in updatable:
             obj.update(dt)
 
+        #player.update(dt)
+        #player.draw(screen)    VVVVAdded Groups to useVVVVVVVV
+
         #Draw everything
         screen.fill('black')  #setting game screen to black
         for obj in drawable:
             obj.draw(screen)
-
-        #player.update(dt)
-        #player.draw(screen)
+        
         pygame.display.flip()
+
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
+                log_event("player_hit")
+                print ('Game Over!')
+                sys.exit()
 
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
