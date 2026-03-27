@@ -3,6 +3,9 @@ from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state   
 from player import Player
 from circleshape import CircleShape
+from asteroidfield import AsteroidField
+from asteroid import Asteroid
+
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -12,15 +15,32 @@ def main():
     clock = pygame.time.Clock()    # making clock object
     dt = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    asteroids = pygame.sprite.Group()
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+    Asteroid.containers = (updatable, drawable, asteroids)
+    AsteroidField.containers = (updatable,)
+    Player.containers = (updatable, drawable)
     player = Player(SCREEN_WIDTH/2, SCREEN_HEIGHT/2)
+    asteroidfield = AsteroidField()
+   
+
     loop = 5
     while loop > 0:     #game loop refreshing frames and searching user inputs infinantly
         log_state()
         #for event in pygame.event.get():
         #    pass
+                # Update everything
+        for obj in updatable:
+            obj.update(dt)
+
+        #Draw everything
         screen.fill('black')  #setting game screen to black
-        player.update(dt)
-        player.draw(screen)
+        for obj in drawable:
+            obj.draw(screen)
+
+        #player.update(dt)
+        #player.draw(screen)
         pygame.display.flip()
 
         for event in pygame.event.get():
