@@ -6,7 +6,8 @@ from player import Player
 from circleshape import CircleShape
 from asteroidfield import AsteroidField
 from asteroid import Asteroid
-from logger import log_event 
+from logger import log_event
+from shot import Shot
 
 
 def main():
@@ -17,9 +18,11 @@ def main():
     clock = pygame.time.Clock()    # making clock object
     dt = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+    shots = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    Shot.containers = (updatable, drawable, shots)
     Asteroid.containers = (updatable, drawable, asteroids)
     AsteroidField.containers = (updatable,)
     Player.containers = (updatable, drawable)
